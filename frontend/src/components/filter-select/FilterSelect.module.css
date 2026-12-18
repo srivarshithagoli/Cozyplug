@@ -1,0 +1,33 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.select {
+  appearance: none;
+  min-height: 38px;
+  padding: 0 32px 0 11px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.select:hover {
+  border-color: var(--color-muted);
+}
+
+.icon {
+  position: absolute;
+  right: 10px;
+  color: var(--color-muted);
+  pointer-events: none;
+}

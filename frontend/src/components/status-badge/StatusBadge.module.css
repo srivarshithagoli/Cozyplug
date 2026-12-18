@@ -1,0 +1,63 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-status='critical'] {
+  border-color: var(--color-terracotta);
+  background: var(--status-critical-bg);
+  color: var(--status-critical-fg);
+}
+
+.badge[data-status='high'] {
+  border-color: var(--color-amber-line);
+  background: var(--status-high-bg);
+  color: var(--status-high-fg);
+}
+
+.badge[data-status='open'] {
+  border-color: var(--color-line);
+  background: var(--status-open-bg);
+  color: var(--status-open-fg);
+}
+
+.badge[data-status='in-transit'] {
+  border-color: var(--color-amber-line);
+  background: var(--status-transit-bg);
+  color: var(--status-transit-fg);
+}
+
+.badge[data-status='high'] .dot,
+.badge[data-status='in-transit'] .dot {
+  background: var(--status-high-dot);
+}
+
+.badge[data-status='fulfilled'] .dot {
+  background: var(--status-fulfilled-dot);
+}
+
+.badge[data-status='fulfilled'] {
+  border-color: #c9dcd1;
+  background: var(--status-fulfilled-bg);
+  color: var(--status-fulfilled-fg);
+}

@@ -1,0 +1,124 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: min(1120px, 100%);
+  padding: 32px 32px 64px;
+}
+
+.dashboardPage {
+  gap: 22px;
+  padding-top: 24px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 12px 44px;
+  padding-bottom: 4px;
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.7vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  color: var(--color-ink);
+}
+
+.lede {
+  justify-self: end;
+  max-width: 31rem;
+  color: var(--color-muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filterBar {
+  flex-wrap: nowrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.toolbarGroup {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.toolbarGroup::-webkit-scrollbar {
+  display: none;
+}
+
+.toolbarNote {
+  max-width: 50rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.filterBar .toolbarNote {
+  flex: 0 0 auto;
+  max-width: none;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 22px 16px 44px;
+  }
+
+  .dashboardPage {
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-bottom: 2px;
+  }
+
+  .lede {
+    justify-self: start;
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .filterBar {
+    gap: 8px;
+  }
+
+  .toolbarGroup {
+    gap: 6px;
+  }
+
+  .filterBar .toolbarNote {
+    font-size: 0.75rem;
+  }
+}

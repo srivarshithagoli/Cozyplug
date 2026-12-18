@@ -1,0 +1,203 @@
+.wrapper {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0;
+  background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-line-strong);
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th[data-align='center'],
+.table td[data-align='center'] {
+  text-align: center;
+}
+
+.table th[data-align='right'],
+.table td[data-align='right'] {
+  text-align: right;
+}
+
+.headerLabel {
+  display: block;
+  padding: 12px 16px;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color var(--duration) var(--ease-out);
+}
+
+th[data-align='center'] .sortButton {
+  justify-content: center;
+}
+
+th[data-align='right'] .sortButton {
+  justify-content: flex-end;
+}
+
+.sortButton:hover {
+  color: var(--color-ink);
+}
+
+.sortButton svg {
+  flex: none;
+  opacity: 0.5;
+}
+
+.sortButton[data-active='true'] {
+  color: var(--color-forest);
+}
+
+.sortButton[data-active='true'] svg {
+  opacity: 1;
+}
+
+.table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dataRow {
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+.dataRow:hover {
+  background: var(--color-surface-tint);
+}
+
+.stateCell {
+  padding: 36px 16px !important;
+  text-align: left;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 420px;
+  margin: 0;
+}
+
+.stateIcon {
+  display: inline-flex;
+  color: var(--color-muted);
+}
+
+.stateTitle {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.stateDescription {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.stateAction {
+  margin-top: 6px;
+}
+
+.spinner {
+  color: var(--color-forest);
+  animation: data-table-spin 0.9s linear infinite;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.range {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pageIndicator {
+  min-width: 52px;
+  text-align: center;
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@keyframes data-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dataRow,
+  .sortButton {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

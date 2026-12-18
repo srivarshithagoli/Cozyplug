@@ -1,0 +1,58 @@
+import type { AllocationItem } from '../types/allocation.ts'
+
+export const allocationPool: readonly AllocationItem[] = [
+  {
+    id: 'alloc-blk-2041',
+    sku: 'BLK-2041',
+    name: 'Thermal wool blankets',
+    quantity: 42,
+    unit: 'blankets',
+    condition: 'new',
+    distanceScore: 94,
+  },
+  {
+    id: 'alloc-cot-3118',
+    sku: 'COT-3118',
+    name: 'Insulated parkas',
+    quantity: 18,
+    unit: 'parkas',
+    condition: 'gently-used',
+    distanceScore: 88,
+  },
+  {
+    id: 'alloc-bot-1027',
+    sku: 'BOT-1027',
+    name: 'Insulated snow boots',
+    quantity: 12,
+    unit: 'pairs',
+    condition: 'good',
+    distanceScore: 72,
+  },
+  {
+    id: 'alloc-kit-7004',
+    sku: 'KIT-7004',
+    name: 'Family winter kits',
+    quantity: 26,
+    unit: 'kits',
+    condition: 'new',
+    distanceScore: 91,
+  },
+  {
+    id: 'alloc-sdk-5502',
+    sku: 'SDK-5502',
+    name: 'Wool blend socks',
+    quantity: 160,
+    unit: 'pairs',
+    condition: 'new',
+    distanceScore: 85,
+  },
+  {
+    id: 'alloc-hyg-2209',
+    sku: 'HYG-2209',
+    name: 'Hygiene care kits',
+    quantity: 34,
+    unit: 'kits',
+    condition: 'new',
+    distanceScore: 68,
+  },
+]

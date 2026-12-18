@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+
+  --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  --color-canvas: #f6f3ec;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #efe7d8;
+  --color-surface-tint: #faf6ee;
+  --color-ink: #24211c;
+  --color-ink-soft: #433c34;
+  --color-muted: #71685d;
+  --color-line: #e5ddce;
+  --color-line-strong: #d3c7b6;
+  --color-overlay: rgba(36, 33, 28, 0.44);
+
+  --color-forest: #1f4e3d;
+  --color-forest-strong: #173c2f;
+  --color-forest-soft: #e4eee8;
+  --color-amber: #d9822b;
+  --color-amber-strong: #b56618;
+  --color-amber-soft: #fbebd8;
+  --color-amber-line: #e9b77f;
+  --color-terracotta: #c25e3a;
+  --color-terracotta-strong: #a44628;
+  --color-terracotta-soft: #f7e6de;
+  --color-focus: #1f4e3d;
+
+  --color-spruce-950: #173c2f;
+  --color-spruce-900: #fffdf8;
+  --color-spruce-800: #24211c;
+  --color-sidebar-fg: #24211c;
+  --color-sidebar-muted: #71685d;
+  --color-sidebar-line: #e5ddce;
+  --color-sidebar-hover: #f3ecdf;
+  --color-sidebar-active: #1f4e3d;
+
+  --color-ember-500: #d9822b;
+  --color-ember-600: #b56618;
+  --color-ember-100: #fbebd8;
+
+  --color-positive: #1f4e3d;
+  --color-positive-bg: #e4eee8;
+  --color-negative: #a44628;
+  --color-negative-bg: #f7e6de;
+  --color-neutral: #71685d;
+  --color-neutral-bg: #efe7d8;
+
+  --status-critical-fg: #fffdf8;
+  --status-critical-bg: #c25e3a;
+  --status-critical-dot: #fffdf8;
+  --status-high-fg: #b56618;
+  --status-high-bg: #fbebd8;
+  --status-high-dot: #d9822b;
+  --status-open-fg: #433c34;
+  --status-open-bg: #f1eadf;
+  --status-open-dot: #a69d90;
+  --status-transit-fg: #b56618;
+  --status-transit-bg: #fbebd8;
+  --status-transit-dot: #d9822b;
+  --status-fulfilled-fg: #1f4e3d;
+  --status-fulfilled-bg: #e4eee8;
+  --status-fulfilled-dot: #1f4e3d;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(36, 33, 28, 0.04), 0 10px 28px -20px rgba(31, 78, 61, 0.3);
+  --shadow-pop: 0 18px 48px -20px rgba(31, 78, 61, 0.32);
+
+  --sidebar-expanded: 248px;
+  --sidebar-collapsed: 76px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 160ms;
+
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+}

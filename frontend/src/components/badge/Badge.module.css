@@ -1,0 +1,59 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-tone='positive'] {
+  background: var(--color-forest-soft);
+  color: var(--color-forest);
+}
+
+.badge[data-tone='negative'] {
+  background: var(--color-terracotta-soft);
+  color: var(--color-terracotta-strong);
+}
+
+.badge[data-tone='warning'] {
+  background: var(--color-amber-soft);
+  color: var(--color-amber-strong);
+}
+
+.badge[data-tone='info'] {
+  background: var(--color-surface-muted);
+  color: var(--color-muted);
+}
+
+.badge[data-tone='transit'] {
+  background: var(--color-amber-soft);
+  color: var(--color-amber-strong);
+}
+
+.badge[data-tone='accent'] {
+  background: var(--color-amber-soft);
+  color: var(--color-amber-strong);
+}
+
+.badge[data-tone='neutral'] {
+  background: var(--color-surface-muted);
+  color: var(--color-ink-soft);
+}

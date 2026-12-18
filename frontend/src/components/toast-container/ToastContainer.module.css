@@ -1,0 +1,114 @@
+.container {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-left: 3px solid var(--color-forest);
+  border-radius: var(--radius-md);
+  pointer-events: auto;
+}
+
+.toast[data-tone='info'] {
+  border-left-color: var(--color-muted);
+}
+
+.toast[data-tone='warning'] {
+  border-left-color: var(--color-terracotta);
+}
+
+.toast[data-tone='error'] {
+  border-left-color: var(--color-terracotta-strong);
+}
+
+.iconWrap {
+  display: inline-flex;
+  flex: none;
+  padding-top: 2px;
+  color: var(--color-forest);
+}
+
+.toast[data-tone='info'] .iconWrap {
+  color: var(--color-muted);
+}
+
+.toast[data-tone='warning'] .iconWrap {
+  color: var(--color-terracotta);
+}
+
+.toast[data-tone='error'] .iconWrap {
+  color: var(--color-terracotta-strong);
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 3px 0 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.dismiss:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+
+@media (max-width: 520px) {
+  .container {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dismiss {
+    transition: none;
+  }
+}
