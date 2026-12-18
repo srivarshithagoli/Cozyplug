@@ -1,0 +1,14 @@
+app:
+  environment: ${APP_ENV:prod}
+  cors:
+    # Fail closed in production unless explicitly configured via CORS_ALLOWED_ORIGINS.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  aws:
+    dynamodb:
+      endpoint: ${DYNAMODB_ENDPOINT:}
+      table-prefix: ${DYNAMODB_TABLE_PREFIX:cozyplug-prod}
+
+logging:
+  level:
+    root: INFO
+    com.cozyplug.backend: INFO

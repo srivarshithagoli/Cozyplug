@@ -1,0 +1,13 @@
+app:
+  environment: ${APP_ENV:dev}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  aws:
+    dynamodb:
+      endpoint: ${DYNAMODB_ENDPOINT:}
+      table-prefix: ${DYNAMODB_TABLE_PREFIX:cozyplug-dev}
+
+logging:
+  level:
+    root: INFO
+    com.cozyplug.backend: DEBUG
