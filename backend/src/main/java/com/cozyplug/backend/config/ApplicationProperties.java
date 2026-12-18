@@ -39,7 +39,9 @@ public record ApplicationProperties(
 
     public record DynamoDbProperties(
             String endpoint,
-            @NotBlank String tablePrefix
+            @NotBlank String tablePrefix,
+            String accessKey,
+            String secretKey
     ) {
     }
 }

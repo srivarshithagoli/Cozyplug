@@ -15,13 +15,12 @@ server:
 app:
   name: ${APP_NAME:cozyplug-backend}
   version: ${APP_VERSION:0.1.0-SNAPSHOT}
-  environment: ${APP_ENV:local}
+  environment: ${APP_ENV:dev}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   aws:
-    # AWS credentials must always be supplied via the default AWS credential chain
+    # Real AWS credentials must always come from the default AWS credential chain
     # (IAM role, environment variables, or local AWS profile), never hardcoded here.
-    region: ${AWS_REGION:us-east-1}
+    region: ${AWS_REGION:ap-south-1}
     dynamodb:
-      endpoint: ${DYNAMODB_ENDPOINT:}
       table-prefix: ${DYNAMODB_TABLE_PREFIX:cozyplug-dev}

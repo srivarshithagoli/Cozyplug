@@ -3,9 +3,13 @@ app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   aws:
+    region: ${AWS_REGION:ap-south-1}
     dynamodb:
-      endpoint: ${DYNAMODB_ENDPOINT:}
+      endpoint: ${DYNAMODB_ENDPOINT:http://localhost:8000}
       table-prefix: ${DYNAMODB_TABLE_PREFIX:cozyplug-dev}
+      # Dummy credentials strictly for DynamoDB Local (Docker: cozyplug-dynamodb).
+      access-key: local
+      secret-key: local
 
 logging:
   level:
