@@ -35,6 +35,24 @@ public class DonationService {
         return donationRepository.save(donation);
     }
 
+        /**
+     * Updates an existing donation while preserving its original creation timestamp.
+     */
+    public Donation updateDonation(String id, Donation updatedDonation) {
+        String normalizedId = requireValidId(id);
+
+        Donation existingDonation = donationRepository.findById(normalizedId)
+                .orElseThrow(() -> notFound(normalizedId));
+
+        validateForUpdate(updatedDonation);
+
+        updatedDonation.setId(normalizedId);
+        updatedDonation.setCreatedAt(existingDonation.getCreatedAt());
+        updatedDonation.setUpdatedAt(Instant.now(clock));
+
+        return donationRepository.save(updatedDonation);
+    }
+
     /**
      * Returns the donation with the given ID or throws {@link ResourceNotFoundException}.
      */
@@ -75,6 +93,24 @@ public class DonationService {
             throw new BadRequestException("Donation quantity must be at least 1.");
         }
         requireNonBlank(donation.getLocation(), "Donation location is required.");
+    }
+
+    private void validateForUpdate(Donation donation) {
+        if (donation == null) {
+            throw new BadRequestException("Donation must not be null.");
+        }
+        requireNonBlank(donation.getDonorId(), "Donor ID is required.");
+        requireNonBlank(donation.getTitle(), "Donation title is required.");
+        if (donation.getCategory() == null) {
+            throw new BadRequestException("Donation category is required.");
+        }
+        if (donation.getQuantity() == null || donation.getQuantity() < 1) {
+            throw new BadRequestException("Donation quantity must be at least 1.");
+        }
+        requireNonBlank(donation.getLocation(), "Donation location is required.");
+        if (donation.getStatus() == null) {
+            throw new BadRequestException("Donation status is required.");
+        }
     }
 
     private void applyCreationDefaults(Donation donation) {

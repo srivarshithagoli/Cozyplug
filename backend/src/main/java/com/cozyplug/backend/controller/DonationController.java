@@ -9,10 +9,10 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
 
 /**
@@ -45,6 +45,18 @@ public class DonationController {
     public ResponseEntity<ApiResponse<Donation>> getDonationById(@PathVariable String id) {
         Donation donation = donationService.getDonationById(id);
         return ResponseEntity.ok(ApiResponse.success(donation));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<Donation>> updateDonation(
+            @PathVariable String id,
+            @RequestBody Donation donation) {
+
+        Donation updated = donationService.updateDonation(id, donation);
+
+        return ResponseEntity.ok(
+                ApiResponse.success("Donation updated", updated)
+        );
     }
 
     @DeleteMapping("/{id}")

@@ -18,6 +18,7 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -95,6 +96,39 @@ class DonationControllerTest {
         mockMvc.perform(get("/api/donations/don-1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.id").value("don-1"));
+    }
+
+
+    @Test
+    void updateDonationReturns200() throws Exception {
+        Donation updatedDonation = sampleDonation();
+        updatedDonation.setTitle("Updated Winter Blankets");
+        updatedDonation.setQuantity(10);
+
+        when(donationService.updateDonation(eq("don-1"), any(Donation.class)))
+                .thenReturn(updatedDonation);
+
+        String json = """
+                {
+                    "donorId": "donor-1",
+                    "title": "Updated Winter Blankets",
+                    "description": "Warm blankets",
+                    "category": "WINTER_ESSENTIALS",
+                    "quantity": 10,
+                    "location": "Hyderabad",
+                    "status": "AVAILABLE"
+                }
+                """;
+
+        mockMvc.perform(put("/api/donations/don-1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.message").value("Donation updated"))
+                .andExpect(jsonPath("$.data.id").value("don-1"))
+                .andExpect(jsonPath("$.data.title").value("Updated Winter Blankets"))
+                .andExpect(jsonPath("$.data.quantity").value(10));
     }
 
     @Test
