@@ -3,7 +3,9 @@ package com.cozyplug.backend;
 import com.cozyplug.backend.config.ApplicationProperties;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
@@ -19,6 +21,9 @@ class BackendApplicationTests {
 
 	@Autowired
 	private DynamoDbClient dynamoDbClient;
+
+	@MockitoBean(name = "initializeDonationsTable")
+	private ApplicationRunner initializeDonationsTable;
 
 	@Test
 	void contextLoads() {

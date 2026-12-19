@@ -12,6 +12,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClientBuilder;
 
+import java.time.Clock;
 import java.net.URI;
 
 /**
@@ -32,6 +33,11 @@ public class DynamoDbConfig {
     public DynamoDbConfig(ApplicationProperties applicationProperties, Environment environment) {
         this.applicationProperties = applicationProperties;
         this.environment = environment;
+    }
+
+    @Bean
+    public Clock clock() {
+        return Clock.systemUTC();
     }
 
     @Bean(destroyMethod = "close")
