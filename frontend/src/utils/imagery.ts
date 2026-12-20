@@ -1,3 +1,4 @@
+
 import itemBlanketFleece from '../assets/item-blanket-fleece.jpg'
 import itemBlankets from '../assets/item-blankets.jpg'
 import itemBoots from '../assets/item-boots.jpg'
@@ -48,22 +49,27 @@ export { itemCoats, siteElmYouth }
 
 export function inventoryImage(item: InventoryItem): string {
   const name = item.name.toLowerCase()
+
   if (name.includes('fleece') || name.includes('mylar')) return itemBlanketFleece
   if (name.includes('overcoat') || name.includes('snowsuit')) return itemCoatSingle
+
   return categoryImages[item.category]
 }
 
 export function allocationImage(allocation: AllocationItem): string {
   const prefix = allocation.sku.split('-')[0]?.toUpperCase() ?? ''
   const mapped = skuCategoryImages[prefix]
+
   if (mapped) return mapped
 
   const name = allocation.name?.toLowerCase() ?? ''
+
   if (name.includes('blanket')) return itemBlankets
   if (name.includes('boot')) return itemBoots
   if (name.includes('sock')) return itemSocks
   if (name.includes('hygiene')) return itemHygieneKit
   if (name.includes('kit')) return itemWinterKit
+
   return itemCoats
 }
 

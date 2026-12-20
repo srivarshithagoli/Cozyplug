@@ -25,6 +25,15 @@ class BackendApplicationTests {
 	@MockitoBean(name = "initializeDonationsTable")
 	private ApplicationRunner initializeDonationsTable;
 
+	@MockitoBean(name = "initializeCollectionPointsTable")
+	private ApplicationRunner initializeCollectionPointsTable;
+
+	@MockitoBean(name = "initializeShelterRequestsTable")
+	private ApplicationRunner initializeShelterRequestsTable;
+
+	@MockitoBean(name = "initializeAllocationsTable")
+	private ApplicationRunner initializeAllocationsTable;
+
 	@Test
 	void contextLoads() {
 		assertThat(applicationProperties.name()).isEqualTo("cozyplug-backend");

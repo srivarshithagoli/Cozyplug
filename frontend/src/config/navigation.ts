@@ -1,4 +1,5 @@
-import { House, LayoutDashboard, MapPin, Truck, Warehouse, Waypoints } from 'lucide-react'
+import { House, LayoutDashboard, MapPin, PackagePlus, Truck, Warehouse, Waypoints } from 'lucide-react'
+
 import type { NavGroup, NavItem } from '../types/navigation.ts'
 
 export const navGroups: readonly NavGroup[] = [
@@ -14,6 +15,7 @@ export const dashboardNav: readonly NavItem[] = [
   { label: 'Shelter Requests', to: '/shelter-requests', icon: House, group: 'supply' },
   { label: 'Match & Assign', to: '/smart-allocation', icon: Waypoints, group: 'dispatch' },
   { label: 'Deliveries', to: '/deliveries', icon: Truck, group: 'dispatch' },
+  { label: 'Add Donation', to: '/add-donation', icon: PackagePlus, group: 'supply' },
 ]
 
 export const sectionCopy: Record<string, { title: string; summary: string }> = {

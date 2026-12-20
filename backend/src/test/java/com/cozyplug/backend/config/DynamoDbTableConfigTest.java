@@ -43,20 +43,107 @@ class DynamoDbTableConfigTest {
         contextRunner
                 .withPropertyValues("spring.profiles.active=dev")
                 .run(context -> {
-                    assertThat(context).hasSingleBean(ApplicationRunner.class);
+                    assertThat(context).hasBean("initializeDonationsTable");
+                    assertThat(context).hasBean("initializeCollectionPointsTable");
+                    assertThat(context).hasBean("initializeShelterRequestsTable");
+                    assertThat(context).hasBean("initializeAllocationsTable");
                     DynamoDbClient client = context.getBean(DynamoDbClient.class);
                     when(client.describeTable(any(DescribeTableRequest.class)))
                             .thenThrow(ResourceNotFoundException.builder().message("not found").build());
                     when(client.createTable(any(CreateTableRequest.class)))
                             .thenReturn(CreateTableResponse.builder().build());
 
-                    context.getBean(ApplicationRunner.class).run(null);
+                    context.getBean("initializeDonationsTable", ApplicationRunner.class).run(null);
 
                     ArgumentCaptor<CreateTableRequest> captor = ArgumentCaptor.forClass(CreateTableRequest.class);
                     verify(client).createTable(captor.capture());
 
                     CreateTableRequest request = captor.getValue();
                     assertThat(request.tableName()).isEqualTo("cozyplug-dev-donations");
+                    assertThat(request.billingMode()).isEqualTo(BillingMode.PAY_PER_REQUEST);
+                    assertThat(request.attributeDefinitions()).hasSize(1);
+                    assertThat(request.attributeDefinitions().get(0).attributeName()).isEqualTo("id");
+                    assertThat(request.attributeDefinitions().get(0).attributeType()).isEqualTo(ScalarAttributeType.S);
+                    assertThat(request.keySchema()).hasSize(1);
+                    assertThat(request.keySchema().get(0).attributeName()).isEqualTo("id");
+                    assertThat(request.keySchema().get(0).keyType()).isEqualTo(KeyType.HASH);
+                });
+    }
+
+    @Test
+    void devProfileCreatesCollectionPointsTableWhenMissing() {
+        contextRunner
+                .withPropertyValues("spring.profiles.active=dev")
+                .run(context -> {
+                    DynamoDbClient client = context.getBean(DynamoDbClient.class);
+                    when(client.describeTable(any(DescribeTableRequest.class)))
+                            .thenThrow(ResourceNotFoundException.builder().message("not found").build());
+                    when(client.createTable(any(CreateTableRequest.class)))
+                            .thenReturn(CreateTableResponse.builder().build());
+
+                    context.getBean("initializeCollectionPointsTable", ApplicationRunner.class).run(null);
+
+                    ArgumentCaptor<CreateTableRequest> captor = ArgumentCaptor.forClass(CreateTableRequest.class);
+                    verify(client).createTable(captor.capture());
+
+                    CreateTableRequest request = captor.getValue();
+                    assertThat(request.tableName()).isEqualTo("cozyplug-dev-collection-points");
+                    assertThat(request.billingMode()).isEqualTo(BillingMode.PAY_PER_REQUEST);
+                    assertThat(request.attributeDefinitions()).hasSize(1);
+                    assertThat(request.attributeDefinitions().get(0).attributeName()).isEqualTo("id");
+                    assertThat(request.attributeDefinitions().get(0).attributeType()).isEqualTo(ScalarAttributeType.S);
+                    assertThat(request.keySchema()).hasSize(1);
+                    assertThat(request.keySchema().get(0).attributeName()).isEqualTo("id");
+                    assertThat(request.keySchema().get(0).keyType()).isEqualTo(KeyType.HASH);
+                });
+    }
+
+    @Test
+    void devProfileCreatesShelterRequestsTableWhenMissing() {
+        contextRunner
+                .withPropertyValues("spring.profiles.active=dev")
+                .run(context -> {
+                    DynamoDbClient client = context.getBean(DynamoDbClient.class);
+                    when(client.describeTable(any(DescribeTableRequest.class)))
+                            .thenThrow(ResourceNotFoundException.builder().message("not found").build());
+                    when(client.createTable(any(CreateTableRequest.class)))
+                            .thenReturn(CreateTableResponse.builder().build());
+
+                    context.getBean("initializeShelterRequestsTable", ApplicationRunner.class).run(null);
+
+                    ArgumentCaptor<CreateTableRequest> captor = ArgumentCaptor.forClass(CreateTableRequest.class);
+                    verify(client).createTable(captor.capture());
+
+                    CreateTableRequest request = captor.getValue();
+                    assertThat(request.tableName()).isEqualTo("cozyplug-dev-shelter-requests");
+                    assertThat(request.billingMode()).isEqualTo(BillingMode.PAY_PER_REQUEST);
+                    assertThat(request.attributeDefinitions()).hasSize(1);
+                    assertThat(request.attributeDefinitions().get(0).attributeName()).isEqualTo("id");
+                    assertThat(request.attributeDefinitions().get(0).attributeType()).isEqualTo(ScalarAttributeType.S);
+                    assertThat(request.keySchema()).hasSize(1);
+                    assertThat(request.keySchema().get(0).attributeName()).isEqualTo("id");
+                    assertThat(request.keySchema().get(0).keyType()).isEqualTo(KeyType.HASH);
+                });
+    }
+
+    @Test
+    void devProfileCreatesAllocationsTableWhenMissing() {
+        contextRunner
+                .withPropertyValues("spring.profiles.active=dev")
+                .run(context -> {
+                    DynamoDbClient client = context.getBean(DynamoDbClient.class);
+                    when(client.describeTable(any(DescribeTableRequest.class)))
+                            .thenThrow(ResourceNotFoundException.builder().message("not found").build());
+                    when(client.createTable(any(CreateTableRequest.class)))
+                            .thenReturn(CreateTableResponse.builder().build());
+
+                    context.getBean("initializeAllocationsTable", ApplicationRunner.class).run(null);
+
+                    ArgumentCaptor<CreateTableRequest> captor = ArgumentCaptor.forClass(CreateTableRequest.class);
+                    verify(client).createTable(captor.capture());
+
+                    CreateTableRequest request = captor.getValue();
+                    assertThat(request.tableName()).isEqualTo("cozyplug-dev-allocations");
                     assertThat(request.billingMode()).isEqualTo(BillingMode.PAY_PER_REQUEST);
                     assertThat(request.attributeDefinitions()).hasSize(1);
                     assertThat(request.attributeDefinitions().get(0).attributeName()).isEqualTo("id");
@@ -76,7 +163,10 @@ class DynamoDbTableConfigTest {
                     when(client.describeTable(any(DescribeTableRequest.class)))
                             .thenReturn(DescribeTableResponse.builder().build());
 
-                    context.getBean(ApplicationRunner.class).run(null);
+                    context.getBean("initializeDonationsTable", ApplicationRunner.class).run(null);
+                    context.getBean("initializeCollectionPointsTable", ApplicationRunner.class).run(null);
+                    context.getBean("initializeShelterRequestsTable", ApplicationRunner.class).run(null);
+                    context.getBean("initializeAllocationsTable", ApplicationRunner.class).run(null);
 
                     verify(client, never()).createTable(any(CreateTableRequest.class));
                 });
@@ -93,9 +183,12 @@ class DynamoDbTableConfigTest {
                     when(client.createTable(any(CreateTableRequest.class)))
                             .thenThrow(ResourceInUseException.builder().message("already exists").build());
 
-                    context.getBean(ApplicationRunner.class).run(null);
+                    context.getBean("initializeDonationsTable", ApplicationRunner.class).run(null);
+                    context.getBean("initializeCollectionPointsTable", ApplicationRunner.class).run(null);
+                    context.getBean("initializeShelterRequestsTable", ApplicationRunner.class).run(null);
+                    context.getBean("initializeAllocationsTable", ApplicationRunner.class).run(null);
 
-                    verify(client).createTable(any(CreateTableRequest.class));
+                    verify(client, org.mockito.Mockito.times(4)).createTable(any(CreateTableRequest.class));
                 });
     }
 

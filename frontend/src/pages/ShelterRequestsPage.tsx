@@ -49,17 +49,9 @@ export function ShelterRequestsPage() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [statusOverrides, setStatusOverrides] = useState<Partial<Record<string, RequestStatus>>>({})
   const [pendingTransition, setPendingTransition] = useState<RequestStatus | null>(null)
 
-  const requests = useMemo(
-    () =>
-      (data ?? []).map((request) => {
-        const override = statusOverrides[request.id]
-        return override ? { ...request, status: override } : request
-      }),
-    [data, statusOverrides],
-  )
+  const requests = data ?? []
 
   const filteredRequests = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -170,7 +162,7 @@ export function ShelterRequestsPage() {
     setPendingTransition(nextStatus)
     try {
       const updatedStatus = await updateShelterRequestStatus(request.id, nextStatus)
-      setStatusOverrides((previous) => ({ ...previous, [request.id]: updatedStatus }))
+      await reload()
       toast.success(
         'Request updated',
         `${request.reference} marked ${statusLabels[updatedStatus].toLowerCase()}.`,
